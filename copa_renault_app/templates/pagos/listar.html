@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Pagos{% endblock %}
+{% block content %}
+{% include '_flash.html' %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-credit-card"></i> Pagos</h2>
+    <a href="{{ url_for('pagos.crear') }}" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Nuevo Pago</a>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Equipo</th>
+                        <th>Reserva</th>
+                        <th>Monto</th>
+                        <th>Método</th>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                        <th>Referencia</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in pagos %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.equipo.nombre if p.equipo else '-' }}</td>
+                        <td>{{ p.reserva_id or '-' }}</td>
+                        <td><strong>${{ p.monto }}</strong></td>
+                        <td>{{ p.metodo }}</td>
+                        <td><span class="badge bg-{{ 'success' if p.estado == 'completado' else 'warning' if p.estado == 'pendiente' else 'danger' }}">{{ p.estado }}</span></td>
+                        <td>{{ p.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ p.referencia_pago or '-' }}</td>
+                        <td>
+                            <a href="{{ url_for('pagos.editar', id=p.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                            <a href="{{ url_for('pagos.eliminar', id=p.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar pago?')"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="9"><div class="empty-state"><i class="bi bi-credit-card"></i><p>No hay pagos registrados</p></div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

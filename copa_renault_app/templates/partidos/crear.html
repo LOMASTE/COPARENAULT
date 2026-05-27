@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Editar' if editando else 'Crear' }} Partido{% endblock %}
+{% block content %}
+{% include '_flash.html' %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-{{ 'warning' if editando else 'danger' }} text-white">
+                <h4 class="mb-0"><i class="bi bi-{{ 'pencil' if editando else 'plus-circle' }}"></i> {{ 'Editar' if editando else 'Nuevo' }} Partido</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.equipo1_id.label(class="form-label fw-semibold") }}
+                            {{ form.equipo1_id(class="form-select" + (" is-invalid" if form.equipo1_id.errors else "")) }}
+                            {% for error in form.equipo1_id.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.equipo2_id.label(class="form-label fw-semibold") }}
+                            {{ form.equipo2_id(class="form-select" + (" is-invalid" if form.equipo2_id.errors else "")) }}
+                            {% for error in form.equipo2_id.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            {{ form.fecha.label(class="form-label fw-semibold") }}
+                            {{ form.fecha(class="form-control" + (" is-invalid" if form.fecha.errors else "")) }}
+                            {% for error in form.fecha.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.hora.label(class="form-label fw-semibold") }}
+                            {{ form.hora(class="form-control" + (" is-invalid" if form.hora.errors else "")) }}
+                            {% for error in form.hora.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.estado.label(class="form-label fw-semibold") }}
+                            {{ form.estado(class="form-select" + (" is-invalid" if form.estado.errors else "")) }}
+                            {% for error in form.estado.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.goles_equipo1.label(class="form-label fw-semibold") }}
+                            {{ form.goles_equipo1(class="form-control" + (" is-invalid" if form.goles_equipo1.errors else "")) }}
+                            {% for error in form.goles_equipo1.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.goles_equipo2.label(class="form-label fw-semibold") }}
+                            {{ form.goles_equipo2(class="form-control" + (" is-invalid" if form.goles_equipo2.errors else "")) }}
+                            {% for error in form.goles_equipo2.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('partidos.listar') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+                        <button type="submit" class="btn btn-{{ 'warning' if editando else 'danger' }}"><i class="bi bi-{{ 'check-lg' if editando else 'plus-lg' }}"></i> {{ 'Guardar Cambios' if editando else 'Crear Partido' }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

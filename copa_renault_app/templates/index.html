@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+
+<div class="hero-section">
+    <div class="container text-center position-relative">
+        <div class="hero-logo">
+            <div class="renault-text"><i class="bi bi-trophy-fill"></i> RENAULT</div>
+            <div class="copa-text">COPA DEPORTIVA</div>
+        </div>
+        <div class="hero-divider"></div>
+        <p class="lead mb-4" style="color: rgba(255,255,255,.75); max-width: 600px; margin: 0 auto;">
+            El torneo deportivo más importante del año. Pasión, competencia y trabajo en equipo.
+        </p>
+        {% if not current_user.is_authenticated %}
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a href="{{ url_for('login') }}" class="btn btn-lg px-5" style="background: var(--accent-yellow); color: #1a1a1a; font-weight: 700; border: none;"><i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión</a>
+            <a href="{{ url_for('register') }}" class="btn btn-lg px-5" style="background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4);"><i class="bi bi-person-plus"></i> Registrarse</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <h4 class="section-title"><i class="bi bi-calendar-event"></i> Próximos Partidos</h4>
+            {% for p in proximos_partidos %}
+            <div class="match-card d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-4 flex-grow-1">
+                    <div class="text-center" style="min-width: 100px;">
+                        <div class="team-name">{{ p.equipo1.nombre }}</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="match-vs">VS</div>
+                    </div>
+                    <div class="text-center" style="min-width: 100px;">
+                        <div class="team-name">{{ p.equipo2.nombre }}</div>
+                    </div>
+                </div>
+                <div class="text-end ms-3" style="min-width: 120px;">
+                    <div class="match-date"><i class="bi bi-calendar3"></i> {{ p.fecha }}</div>
+                    <div class="match-date"><i class="bi bi-clock"></i> {{ p.hora }}</div>
+                    <span class="badge match-badge" style="background: var(--accent-yellow); color: #1a1a1a;">{{ p.estado }}</span>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center text-muted py-4">
+                <i class="bi bi-calendar-x" style="font-size: 2rem;"></i>
+                <p class="mt-2 mb-0">No hay partidos programados</p>
+            </div>
+            {% endfor %}
+            {% if current_user.is_authenticated %}
+            <div class="text-center mt-3">
+                <a href="{{ url_for('partidos.listar') }}" class="btn btn-sm" style="background: #1a1a1a; color: var(--accent-yellow);">Ver todos los partidos <i class="bi bi-arrow-right"></i></a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <h4 class="section-title"><i class="bi bi-star-fill"></i> Noticias Destacadas</h4>
+            {% for n in noticias %}
+            <div class="news-card">
+                <div class="news-date"><i class="bi bi-clock-history"></i> {{ n.fecha }}</div>
+                <h6>{{ n.titulo }}</h6>
+                <p>{{ n.resumen }}</p>
+            </div>
+            {% else %}
+            <div class="text-center text-muted py-4">
+                <i class="bi bi-newspaper" style="font-size: 2rem;"></i>
+                <p class="mt-2 mb-0">No hay noticias disponibles</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h4 class="section-title mt-5"><i class="bi bi-lightning-fill"></i> Accesos Rápidos</h4>
+    <div class="row g-3">
+        {% if current_user.is_authenticated %}
+        <div class="col-6 col-md-3">
+            <a href="{{ url_for('equipos.listar') }}" class="quick-card">
+                <i class="bi bi-people-fill"></i>
+                <h6>Equipos</h6>
+                <small>{{ stats.equipos }} registrados</small>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="{{ url_for('jugadores.listar') }}" class="quick-card">
+                <i class="bi bi-person-fill"></i>
+                <h6>Jugadores</h6>
+                <small>{{ stats.jugadores }} registrados</small>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="{{ url_for('partidos.listar') }}" class="quick-card">
+                <i class="bi bi-calendar-check-fill"></i>
+                <h6>Partidos</h6>
+                <small>{{ stats.partidos }} programados</small>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="{{ url_for('inscripciones.listar') }}" class="quick-card">
+                <i class="bi bi-pencil-square"></i>
+                <h6>Inscripciones</h6>
+                <small>Gestionar</small>
+            </a>
+        </div>
+        {% else %}
+        <div class="col-12 text-center text-muted py-3">
+            <i class="bi bi-lock-fill" style="font-size: 1.5rem;"></i>
+            <p class="mt-2 mb-0"><a href="{{ url_for('login') }}" style="color: #1a1a1a; font-weight: 600;">Inicia sesión</a> para acceder a todas las funcionalidades</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div style="background: #1a1a1a; color: rgba(255,255,255,.6); padding: 2rem 0; margin-top: 3rem;">
+    <div class="container text-center">
+        <p class="mb-0"><i class="bi bi-trophy-fill" style="color: var(--accent-yellow);"></i> Copa Renault {{ now.year }} &mdash; Todos los derechos reservados</p>
+    </div>
+</div>
+{% endblock %}

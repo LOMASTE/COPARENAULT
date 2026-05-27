@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Partidos{% endblock %}
+{% block content %}
+{% include '_flash.html' %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-calendar-event"></i> Partidos</h2>
+    <a href="{{ url_for('partidos.crear') }}" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Nuevo Partido</a>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Local</th>
+                        <th>Visitante</th>
+                        <th>Resultado</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in partidos %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.equipo1.nombre }}</td>
+                        <td>{{ p.equipo2.nombre }}</td>
+                        <td><strong>{{ p.goles_equipo1 or 0 }} - {{ p.goles_equipo2 or 0 }}</strong></td>
+                        <td>{{ p.fecha }}</td>
+                        <td>{{ p.hora }}</td>
+                        <td><span class="badge bg-{{ 'success' if p.estado == 'finalizado' else 'warning' if p.estado == 'en_curso' else 'danger' if p.estado == 'suspendido' else 'primary' }}">{{ p.estado }}</span></td>
+                        <td>
+                            <a href="{{ url_for('partidos.editar', id=p.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                            <a href="{{ url_for('partidos.eliminar', id=p.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar partido?')"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="8"><div class="empty-state"><i class="bi bi-calendar-event"></i><p>No hay partidos registrados</p></div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

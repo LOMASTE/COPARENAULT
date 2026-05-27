@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% include '_flash.html' %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+</div>
+
+<div class="row g-4 mb-4">
+    {% set cards = [
+        ('Equipos', stats.equipos, 'bi-people-fill'),
+        ('Jugadores', stats.jugadores, 'bi-person-fill'),
+        ('Partidos', stats.partidos, 'bi-calendar-check-fill'),
+        ('Sponsors', stats.sponsors, 'bi-star-fill'),
+        ('Productos', stats.productos, 'bi-cart-fill')
+    ] %}
+    {% for label, count, icon in cards %}
+    <div class="col-md-4 col-lg">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p>{{ label }}</p>
+                    <h3>{{ count }}</h3>
+                </div>
+                <i class="bi {{ icon }}" style="font-size: 2.5rem; opacity: .4;"></i>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-renault-dark text-renault-yellow"><h5 class="mb-0"><i class="bi bi-lightning-fill"></i> Acciones Rápidas</h5></div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('equipos.crear') }}" class="list-group-item list-group-item-action d-flex align-items-center list-group-item-renault"><i class="bi bi-plus-circle text-renault-dark me-3"></i> Nuevo Equipo</a>
+                    <a href="{{ url_for('jugadores.crear') }}" class="list-group-item list-group-item-action d-flex align-items-center list-group-item-renault"><i class="bi bi-plus-circle text-renault-dark me-3"></i> Nuevo Jugador</a>
+                    <a href="{{ url_for('partidos.crear') }}" class="list-group-item list-group-item-action d-flex align-items-center list-group-item-renault"><i class="bi bi-plus-circle text-renault-dark me-3"></i> Nuevo Partido</a>
+                    <a href="{{ url_for('inscripciones.crear') }}" class="list-group-item list-group-item-action d-flex align-items-center list-group-item-renault"><i class="bi bi-plus-circle text-renault-dark me-3"></i> Nueva Inscripción</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-renault-dark text-renault-yellow"><h5 class="mb-0"><i class="bi bi-info-circle"></i> Información</h5></div>
+            <div class="card-body">
+                <p class="text-muted mb-0">Bienvenido al sistema de gestión de la Copa Renault. Desde aquí puedes administrar todos los aspectos del torneo: equipos, jugadores, partidos, inscripciones, pagos y más.</p>
+                <hr>
+                <p class="mb-0"><strong>Rol actual:</strong> <span class="badge" style="background: #1a1a1a; color: var(--accent-yellow);">{{ current_user.rol }}</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

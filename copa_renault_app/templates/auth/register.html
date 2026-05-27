@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Registrarse{% endblock %}
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="brand">
+            <i class="bi bi-trophy-fill text-renault-dark display-4"></i>
+            <h2><i class="bi bi-trophy-fill"></i> Copa Renault</h2>
+            <p class="text-muted">Crea una cuenta nueva</p>
+        </div>
+        {% include '_flash.html' %}
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-control form-control-lg" + (" is-invalid" if form.username.errors else ""), placeholder="usuario") }}
+                {% for error in form.username.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control form-control-lg" + (" is-invalid" if form.email.errors else ""), placeholder="tu@email.com") }}
+                {% for error in form.email.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="mb-3">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control form-control-lg" + (" is-invalid" if form.password.errors else ""), placeholder="••••••••") }}
+                {% for error in form.password.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="mb-4">
+                {{ form.rol.label(class="form-label") }}
+                {{ form.rol(class="form-select form-select-lg") }}
+            </div>
+            <button type="submit" class="btn w-100 btn-lg" style="background: #1a1a1a; color: var(--accent-yellow); border: none;"><i class="bi bi-person-plus"></i> Registrarse</button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="{{ url_for('login') }}" class="text-decoration-none" style="color: #1a1a1a;">¿Ya tienes cuenta? Inicia sesión</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

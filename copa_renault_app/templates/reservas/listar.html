@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Reservas{% endblock %}
+{% block content %}
+{% include '_flash.html' %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-basket"></i> Reservas</h2>
+    <a href="{{ url_for('reservas.crear') }}" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Nueva Reserva</a>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Usuario</th>
+                        <th>Fecha</th>
+                        <th>Productos</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reservas %}
+                    <tr>
+                        <td>{{ r.id }}</td>
+                        <td>{{ r.usuario.username }}</td>
+                        <td>{{ r.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>
+                            {% for d in r.detalles %}
+                            {{ d.producto.nombre }} x{{ d.cantidad }}{% if not loop.last %}, {% endif %}
+                            {% else %} - {% endfor %}
+                        </td>
+                        <td><strong>${{ r.detalles|sum(attribute='producto.precio') if r.detalles else 0 }}</strong></td>
+                        <td><span class="badge bg-{{ 'success' if r.estado == 'completada' else 'warning' if r.estado == 'pendiente' else 'danger' }}">{{ r.estado }}</span></td>
+                        <td>
+                            {% if r.estado == 'pendiente' %}
+                            <a href="{{ url_for('reservas.cancelar', id=r.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Cancelar reserva?')"><i class="bi bi-x-circle"></i></a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="7"><div class="empty-state"><i class="bi bi-basket"></i><p>No hay reservas</p></div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

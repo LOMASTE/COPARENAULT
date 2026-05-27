@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Médicos{% endblock %}
+{% block content %}
+{% include '_flash.html' %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-heart-pulse"></i> Médicos</h2>
+    <a href="{{ url_for('medicos.crear') }}" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Nuevo Médico</a>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Teléfono</th>
+                        <th>Especialidad</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in medicos %}
+                    <tr>
+                        <td>{{ m.id }}</td>
+                        <td>{{ m.nombre }}</td>
+                        <td>{{ m.apellido }}</td>
+                        <td>{{ m.telefono or '-' }}</td>
+                        <td><span class="badge bg-info">{{ m.especialidad or 'General' }}</span></td>
+                        <td>
+                            <a href="{{ url_for('medicos.editar', id=m.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                            <a href="{{ url_for('medicos.eliminar', id=m.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar médico?')"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6"><div class="empty-state"><i class="bi bi-heart-pulse"></i><p>No hay médicos registrados</p></div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

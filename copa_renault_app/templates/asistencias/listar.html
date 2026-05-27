@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Asistencias Médicas{% endblock %}
+{% block content %}
+{% include '_flash.html' %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-activity"></i> Asistencias Médicas</h2>
+    <a href="{{ url_for('asistencias.crear') }}" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Nueva Asistencia</a>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Médico</th>
+                        <th>Jugador</th>
+                        <th>Equipo</th>
+                        <th>Descripción</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in asistencias %}
+                    <tr>
+                        <td>{{ a.id }}</td>
+                        <td>{{ a.medico.nombre }} {{ a.medico.apellido }}</td>
+                        <td>{{ a.jugador.nombre }} {{ a.jugador.apellido }}</td>
+                        <td><span class="badge bg-info">{{ a.equipo.nombre }}</span></td>
+                        <td>{{ a.descripcion[:50] }}{% if a.descripcion|length > 50 %}...{% endif %}</td>
+                        <td>{{ a.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>
+                            <a href="{{ url_for('asistencias.eliminar', id=a.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar asistencia médica?')"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="7"><div class="empty-state"><i class="bi bi-activity"></i><p>No hay asistencias médicas registradas</p></div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

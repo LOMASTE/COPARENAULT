@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Nueva Asistencia Médica{% endblock %}
+{% block content %}
+{% include '_flash.html' %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Nueva Asistencia Médica</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.medico_id.label(class="form-label fw-semibold") }}
+                            {{ form.medico_id(class="form-select" + (" is-invalid" if form.medico_id.errors else "")) }}
+                            {% for error in form.medico_id.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.jugador_id.label(class="form-label fw-semibold") }}
+                            {{ form.jugador_id(class="form-select" + (" is-invalid" if form.jugador_id.errors else "")) }}
+                            {% for error in form.jugador_id.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.equipo_id.label(class="form-label fw-semibold") }}
+                        {{ form.equipo_id(class="form-select" + (" is-invalid" if form.equipo_id.errors else "")) }}
+                        {% for error in form.equipo_id.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.descripcion.label(class="form-label fw-semibold") }}
+                        {{ form.descripcion(class="form-control" + (" is-invalid" if form.descripcion.errors else ""), rows=4, placeholder="Describir la atención médica...") }}
+                        {% for error in form.descripcion.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('asistencias.listar') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Volver</a>
+                        <button type="submit" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Registrar Asistencia</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

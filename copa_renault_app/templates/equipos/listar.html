@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Equipos{% endblock %}
+{% block content %}
+{% include '_flash.html' %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2><i class="bi bi-people"></i> Equipos</h2>
+    <a href="{{ url_for('equipos.crear') }}" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Nuevo Equipo</a>
+</div>
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Colegio</th>
+                        <th>Deporte</th>
+                        <th>Jugadores</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for equipo in equipos %}
+                    <tr>
+                        <td>{{ equipo.id }}</td>
+                        <td><strong>{{ equipo.nombre }}</strong></td>
+                        <td>{{ equipo.colegio or '-' }}</td>
+                        <td><span class="badge bg-info">{{ equipo.deporte.nombre if equipo.deporte else '-' }}</span></td>
+                        <td>{{ equipo.cantidad_jugadores or 0 }}</td>
+                        <td>
+                            <a href="{{ url_for('equipos.editar', id=equipo.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                            <a href="{{ url_for('equipos.eliminar', id=equipo.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar equipo?')"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6"><div class="empty-state"><i class="bi bi-people"></i><p>No hay equipos registrados</p></div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
